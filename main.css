@@ -1,0 +1,128 @@
+:root {
+    --aged-paper: #fdf0d5;
+    --rich-leather: #7d5a3b;
+    --dark-leather: #5d422a;
+    --weathered-parchment: #f4e4c1;
+    --coffee-stain: #9d7c54;
+    --antique-gold: #c9a961;
+    --sepia-shadow: #e8d5b7;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--aged-paper);
+    color: var(--dark-leather);
+    font-family: "Lora", serif;
+    line-height: 1.75;
+}
+
+.journal-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--weathered-parchment);
+}
+
+.journal-sidebar {
+    flex: 0 0 320px;
+    background: var(--rich-leather);
+    color: var(--aged-paper);
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    border-right: 2px solid var(--antique-gold);
+    box-shadow: 4px 0 12px rgba(93, 66, 42, 0.15);
+}
+
+.sidebar-heading {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+}
+
+.sidebar-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-item {
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 1.125rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    list-style: none;
+}
+
+.sidebar-item a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--aged-paper);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+}
+
+.sidebar-item:hover a,
+.sidebar-item a:focus {
+    border-color: var(--coffee-stain);
+    background: rgba(244, 228, 193, 0.1);
+    color: var(--sepia-shadow);
+}
+
+.sidebar-item.active a {
+    background: rgba(201, 169, 97, 0.2);
+    border-color: var(--antique-gold);
+    color: var(--antique-gold);
+}
+
+.journal-content {
+    flex: 1;
+    padding: 64px clamp(48px, 6vw, 72px);
+    background: var(--aged-paper);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    overflow-y: auto;
+}
+
+.content-section {
+    max-width: 720px;
+    width: 100%;
+    background: var(--weathered-parchment);
+    padding: 32px 40px;
+    border: 1px solid var(--sepia-shadow);
+    box-shadow: 0 2px 8px rgba(125, 90, 59, 0.12);
+    border-radius: 6px;
+}
+
+.content-heading {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-family: "Playfair Display", serif;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    color: var(--rich-leather);
+    text-shadow: 0 1px 2px rgba(93, 66, 42, 0.1);
+}
+
+.content-paragraph {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--dark-leather);
+}
+
