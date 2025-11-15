@@ -47,6 +47,28 @@ body {
     font-family: "Playfair Display", serif;
     font-size: 2.5rem;
     letter-spacing: -0.02em;
+    background: linear-gradient(90deg,
+            var(--aged-paper) 0%,
+            var(--antique-gold) 25%,
+            var(--aged-paper) 50%,
+            var(--antique-gold) 75%,
+            var(--aged-paper) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleShimmer 4s ease-in-out infinite;
+}
+
+/* Animation for Journal title shimmer effect */
+@keyframes titleShimmer {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: -200% center;
+    }
 }
 
 .sidebar-list {
@@ -58,14 +80,41 @@ body {
     padding: 0;
 }
 
-.sidebar-item {
+/* CERINȚĂ: Selector direct copil (>) - stilizare doar pentru elementele directe */
+.sidebar-list>.sidebar-item {
     padding: 0;
     border: 1px solid transparent;
     border-radius: 4px;
     font-size: 1.125rem;
-    transition: all 0.2s ease;
     cursor: pointer;
     list-style: none;
+    /* CERINȚĂ: Tranziție cu mai multe proprietăți la intervale diferite */
+    transition:
+        background-color 0.2s ease,
+        border-color 0.4s ease-in-out,
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.5s ease-out;
+}
+
+/* CERINȚĂ: Selector :nth-child - stiluri diferite pentru fiecare item */
+.sidebar-list>.sidebar-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.sidebar-list>.sidebar-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.sidebar-list>.sidebar-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.sidebar-list>.sidebar-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.sidebar-item {
+    animation: fadeSlideIn 0.5s ease-out backwards;
 }
 
 .sidebar-item a {
@@ -108,6 +157,28 @@ body {
     border: 1px solid var(--sepia-shadow);
     box-shadow: 0 2px 8px rgba(125, 90, 59, 0.12);
     border-radius: 6px;
+    /* CERINȚĂ: Animație cu @keyframes */
+    animation: fadeSlideIn 0.6s ease-out;
+}
+
+/* CERINȚĂ: @keyframes animație cu mai multe proprietăți */
+@keyframes fadeSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(2px);
+    }
+
+    50% {
+        opacity: 0.7;
+        filter: blur(0.5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
 }
 
 .content-heading {
@@ -126,3 +197,122 @@ body {
     color: var(--dark-leather);
 }
 
+/* Mobile Menu Button */
+.mobile-menu-btn {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: var(--rich-leather);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(93, 66, 42, 0.3);
+    transition: background 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+    background: var(--dark-leather);
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: var(--aged-paper);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Sidebar backdrop overlay */
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(93, 66, 42, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-backdrop.visible {
+    display: block;
+    opacity: 1;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .journal-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        padding-top: 72px;
+    }
+
+    .journal-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .journal-content {
+        padding: 24px 20px;
+        padding-top: 72px;
+    }
+
+    .content-section {
+        padding: 24px;
+    }
+
+    .content-heading {
+        font-size: 1.5rem;
+    }
+
+    .sidebar-heading {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .journal-content {
+        padding: 16px;
+        padding-top: 68px;
+    }
+
+    .content-section {
+        padding: 16px 20px;
+    }
+
+    .content-heading {
+        font-size: 1.35rem;
+    }
+}
