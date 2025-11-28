@@ -106,6 +106,46 @@
     width: 0%;
 }
 
+/* Quote container - for motivational quotes loaded via AJAX */
+.quote-container {
+    background: linear-gradient(135deg, var(--weathered-parchment), var(--aged-paper));
+    padding: 20px 24px;
+    border-radius: 6px;
+    border: 1px solid var(--antique-gold);
+    box-shadow: 0 2px 8px rgba(201, 169, 97, 0.15);
+    margin-top: 16px;
+    text-align: center;
+    animation: fadeSlideIn 0.5s ease-out;
+}
+
+.quote-text {
+    margin: 0 0 8px 0;
+    font-family: "Playfair Display", serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--dark-leather);
+    line-height: 1.6;
+}
+
+.quote-author {
+    display: block;
+    font-family: "Lora", serif;
+    font-size: 0.9rem;
+    color: var(--coffee-stain);
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 /* add task section */
 .add-task-section {
     background: var(--weathered-parchment);
@@ -400,11 +440,11 @@
     .days-grid {
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     }
-    
+
     .task-item {
         flex-direction: column;
     }
-    
+
     .task-controls {
         align-self: flex-start;
         margin-left: 32px;
@@ -416,24 +456,24 @@
         flex-direction: column;
         align-items: flex-start;
     }
-    
+
     .view-controls {
         width: 100%;
     }
-    
+
     .view-toggle {
         flex: 1;
         justify-content: center;
     }
-    
+
     .days-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .add-task-form {
         flex-direction: column;
     }
-    
+
     .task-input,
     .day-select,
     .add-task-btn {
@@ -444,30 +484,29 @@
 
 @media (max-width: 480px) {
     .tasks-title {
-        font-size: 1.75rem;
+        font-size: 1.35rem;
     }
-    
+
     .section-heading {
         font-size: 1.125rem;
     }
-    
+
     .day-header {
         font-size: 1.125rem;
     }
-    
+
     .view-toggle {
         padding: 6px 12px;
         font-size: 0.85rem;
     }
-    
+
     .task-item {
         gap: 8px;
         padding: 8px;
     }
-    
+
     .task-checkbox {
         width: 18px;
         height: 18px;
     }
 }
-

@@ -1,134 +1,145 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Weekly Tasks - Journal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playfair+Display:wght@700&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="weekly-tasks.css">
     <script src="index.js"></script>
 </head>
+
 <body>
-<div class="journal-layout">
-    <aside class="journal-sidebar">
-        <h1 class="sidebar-heading">Journal Companion</h1>
-        <nav aria-label="Journal navigation">
-            <ul class="sidebar-list">
-                <li class="sidebar-item"><a href="index.html">Daily Journal</a></li>
-                <li class="sidebar-item active"><a href="weekly-tasks.html">Weekly Tasks</a></li>
-                <li class="sidebar-item"><a href="#">Pile of Stuff</a></li>
-                <li class="sidebar-item"><a href="#">Bingo Year</a></li>
-            </ul>
-        </nav>
-    </aside>
-    <main class="journal-content">
-        <div class="weekly-tasks-container">
-            <!-- Header with title and view toggles -->
-            <div class="tasks-header">
-                <h2 class="tasks-title">Weekly Tasks</h2>
-                <div class="view-controls">
-                    <button class="view-toggle active" data-view="column">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="7" height="7"></rect>
-                            <rect x="14" y="3" width="7" height="7"></rect>
-                            <rect x="14" y="14" width="7" height="7"></rect>
-                            <rect x="3" y="14" width="7" height="7"></rect>
-                        </svg>
-                        Column
-                    </button>
-                    <button class="view-toggle" data-view="list">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="8" y1="6" x2="21" y2="6"></line>
-                            <line x1="8" y1="12" x2="21" y2="12"></line>
-                            <line x1="8" y1="18" x2="21" y2="18"></line>
-                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                        </svg>
-                        List
-                    </button>
-                </div>
-            </div>
-
-            <!-- Progress section -->
-            <div class="progress-section">
-                <div class="progress-stat">
-                    <span class="stat-label">Tasks Completed</span>
-                    <span class="stat-value"><span id="completed-count">0</span>/<span id="total-count">0</span></span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill"></div>
-                </div>
-            </div>
-
-            <!-- Add new task section -->
-            <div class="add-task-section">
-                <h3 class="section-heading">Add New Task</h3>
-                <div class="add-task-form">
-                    <input type="text" id="task-input" class="task-input" placeholder="What needs to be done?">
-                    <select id="day-select" class="day-select">
-                        <option value="">Select day...</option>
-                        <option value="Monday">Monday</option>
-                        <option value="Tuesday">Tuesday</option>
-                        <option value="Wednesday">Wednesday</option>
-                        <option value="Thursday">Thursday</option>
-                        <option value="Friday">Friday</option>
-                        <option value="Saturday">Saturday</option>
-                        <option value="Sunday">Sunday</option>
-                    </select>
-                    <button id="add-task-btn" class="add-task-btn">Add Task</button>
-                </div>
-            </div>
-
-            <!-- Column View (Grid) -->
-            <div class="view-container active" data-view-type="column">
-                <div class="days-grid">
-                    <div class="day-column" data-day="Monday">
-                        <h3 class="day-header">Monday</h3>
-                        <div class="tasks-list column-tasks" data-day="Monday"></div>
-                    </div>
-                    <div class="day-column" data-day="Tuesday">
-                        <h3 class="day-header">Tuesday</h3>
-                        <div class="tasks-list column-tasks" data-day="Tuesday"></div>
-                    </div>
-                    <div class="day-column" data-day="Wednesday">
-                        <h3 class="day-header">Wednesday</h3>
-                        <div class="tasks-list column-tasks" data-day="Wednesday"></div>
-                    </div>
-                    <div class="day-column" data-day="Thursday">
-                        <h3 class="day-header">Thursday</h3>
-                        <div class="tasks-list column-tasks" data-day="Thursday"></div>
-                    </div>
-                    <div class="day-column" data-day="Friday">
-                        <h3 class="day-header">Friday</h3>
-                        <div class="tasks-list column-tasks" data-day="Friday"></div>
-                    </div>
-                    <div class="day-column" data-day="Saturday">
-                        <h3 class="day-header">Saturday</h3>
-                        <div class="tasks-list column-tasks" data-day="Saturday"></div>
-                    </div>
-                    <div class="day-column" data-day="Sunday">
-                        <h3 class="day-header">Sunday</h3>
-                        <div class="tasks-list column-tasks" data-day="Sunday"></div>
+    <div class="journal-layout">
+        <button class="mobile-menu-btn" aria-label="Open navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="sidebar-backdrop"></div>
+        <aside class="journal-sidebar">
+            <h1 class="sidebar-heading">Journal</h1>
+            <nav aria-label="Journal navigation">
+                <ul class="sidebar-list">
+                    <li class="sidebar-item"><a href="index.html">Daily Journal</a></li>
+                    <li class="sidebar-item active"><a href="weekly-tasks.html">Weekly Tasks</a></li>
+                    <li class="sidebar-item"><a href="pile-of-stuff.html">Pile of Stuff</a></li>
+                    <li class="sidebar-item"><a href="bingo-year.html">Bingo Year</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="journal-content">
+            <div class="weekly-tasks-container">
+                <!-- Header with title and view toggles -->
+                <div class="tasks-header">
+                    <h2 class="tasks-title">Weekly Tasks</h2>
+                    <div class="view-controls">
+                        <button class="view-toggle active" data-view="column">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            Column
+                        </button>
+                        <button class="view-toggle" data-view="list">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                            List
+                        </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- List View (Chronological) -->
-            <div class="view-container" data-view-type="list">
-                <div class="list-view" id="list-view"></div>
-            </div>
-        </div>
-    </main>
-</div>
+                <!-- Progress section -->
+                <div class="progress-section">
+                    <div class="progress-stat">
+                        <span class="stat-label">Tasks Completed</span>
+                        <span class="stat-value"><span id="completed-count">0</span>/<span
+                                id="total-count">0</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
 
-<script src="weekly-tasks.js"></script>
+                <!-- Add new task section -->
+                <div class="add-task-section">
+                    <h3 class="section-heading">Add New Task</h3>
+                    <div class="add-task-form">
+                        <input type="text" id="task-input" class="task-input" placeholder="What needs to be done?">
+                        <select id="day-select" class="day-select">
+                            <option value="">Select day...</option>
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                        <button id="add-task-btn" class="add-task-btn">Add Task</button>
+                    </div>
+                </div>
+
+                <!-- Column View (Grid) -->
+                <div class="view-container active" data-view-type="column">
+                    <div class="days-grid">
+                        <div class="day-column" data-day="Monday">
+                            <h3 class="day-header">Monday</h3>
+                            <div class="tasks-list column-tasks" data-day="Monday"></div>
+                        </div>
+                        <div class="day-column" data-day="Tuesday">
+                            <h3 class="day-header">Tuesday</h3>
+                            <div class="tasks-list column-tasks" data-day="Tuesday"></div>
+                        </div>
+                        <div class="day-column" data-day="Wednesday">
+                            <h3 class="day-header">Wednesday</h3>
+                            <div class="tasks-list column-tasks" data-day="Wednesday"></div>
+                        </div>
+                        <div class="day-column" data-day="Thursday">
+                            <h3 class="day-header">Thursday</h3>
+                            <div class="tasks-list column-tasks" data-day="Thursday"></div>
+                        </div>
+                        <div class="day-column" data-day="Friday">
+                            <h3 class="day-header">Friday</h3>
+                            <div class="tasks-list column-tasks" data-day="Friday"></div>
+                        </div>
+                        <div class="day-column" data-day="Saturday">
+                            <h3 class="day-header">Saturday</h3>
+                            <div class="tasks-list column-tasks" data-day="Saturday"></div>
+                        </div>
+                        <div class="day-column" data-day="Sunday">
+                            <h3 class="day-header">Sunday</h3>
+                            <div class="tasks-list column-tasks" data-day="Sunday"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List View (Chronological) -->
+                <div class="view-container" data-view-type="list">
+                    <div class="list-view" id="list-view"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="mobile-menu.js"></script>
+    <script src="weekly-tasks.js"></script>
 </body>
-</html>
 
+</html>

@@ -1,0 +1,51 @@
+{
+    "quotes": [
+        {
+            "id": 1,
+            "text": "The only way to do great work is to love what you do.",
+            "author": "Steve Jobs",
+            "category": "motivation"
+        },
+        {
+            "id": 2,
+            "text": "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+            "author": "Winston Churchill",
+            "category": "perseverance"
+        },
+        {
+            "id": 3,
+            "text": "Believe you can and you're halfway there.",
+            "author": "Theodore Roosevelt",
+            "category": "belief"
+        },
+        {
+            "id": 4,
+            "text": "The future belongs to those who believe in the beauty of their dreams.",
+            "author": "Eleanor Roosevelt",
+            "category": "dreams"
+        },
+        {
+            "id": 5,
+            "text": "It always seems impossible until it's done.",
+            "author": "Nelson Mandela",
+            "category": "determination"
+        }
+    ],
+    "tips": [
+        {
+            "id": 1,
+            "title": "Planifică dimineața",
+            "description": "Începe ziua cu o listă de sarcini pentru a fi mai productiv."
+        },
+        {
+            "id": 2,
+            "title": "Pauze regulate",
+            "description": "Fă pauze scurte la fiecare 45 de minute pentru a menține concentrarea."
+        },
+        {
+            "id": 3,
+            "title": "Prioritizează sarcinile",
+            "description": "Completează sarcinile importante dimineața când ai mai multă energie."
+        }
+    ]
+}
