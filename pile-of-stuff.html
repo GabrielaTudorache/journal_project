@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Pile of Stuff - Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="pile-of-stuff.css">
+    <script src="index.js"></script>
+</head>
+
+<body>
+    <div class="journal-layout">
+        <button class="mobile-menu-btn" aria-label="Open navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="sidebar-backdrop"></div>
+        <aside class="journal-sidebar">
+            <h1 class="sidebar-heading">Journal</h1>
+            <nav aria-label="Journal navigation">
+                <ul class="sidebar-list">
+                    <li class="sidebar-item"><a href="index.html">Daily Journal</a></li>
+                    <li class="sidebar-item"><a href="weekly-tasks.html">Weekly Tasks</a></li>
+                    <li class="sidebar-item active"><a href="pile-of-stuff.html">Pile of Stuff</a></li>
+                    <li class="sidebar-item"><a href="bingo-year.html">Bingo Year</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="journal-content">
+            <div class="pile-container">
+                <h2 class="pile-title">Pile of Stuff</h2>
+                <p class="pile-subtitle">Collect your thoughts, ideas, and inspirations in one place</p>
+
+                <div class="cards-grid">
+                    <!-- Ideation Card -->
+                    <div class="pile-card" data-category="ideation">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z">
+                                    </path>
+                                    <path d="M9 21h6"></path>
+                                    <path d="M12 17v4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Ideation</h3>
+                            <span class="card-count">0 items</span>
+                        </div>
+                        <p class="card-description">Creative ideas, brainstorms, and sparks of inspiration</p>
+                        <div class="card-content">
+                            <div class="card-items"></div>
+                            <div class="add-item-form">
+                                <input type="text" class="item-input" placeholder="Add a new idea...">
+                                <button class="add-item-btn" title="Add">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Card -->
+                    <div class="pile-card" data-category="learning">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                                    <line x1="8" y1="10" x2="16" y2="10"></line>
+                                    <line x1="8" y1="14" x2="12" y2="14"></line>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Learning</h3>
+                            <span class="card-count">0 items</span>
+                        </div>
+                        <p class="card-description">Things you're learning or want to explore</p>
+                        <div class="card-content">
+                            <div class="card-items"></div>
+                            <div class="add-item-form">
+                                <input type="text" class="item-input" placeholder="Add something to learn...">
+                                <button class="add-item-btn" title="Add">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Life Lesson Card -->
+                    <div class="pile-card" data-category="life-lesson">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Life Lesson</h3>
+                            <span class="card-count">0 items</span>
+                        </div>
+                        <p class="card-description">Personal insights and wisdom gained from experience</p>
+                        <div class="card-content">
+                            <div class="card-items"></div>
+                            <div class="add-item-form">
+                                <input type="text" class="item-input" placeholder="Add a life lesson...">
+                                <button class="add-item-btn" title="Add">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inspiration Card -->
+                    <div class="pile-card" data-category="inspiration">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                                    </polygon>
+                                </svg>
+                            </div>
+                            <h3 class="card-title">Inspiration</h3>
+                            <span class="card-count">0 items</span>
+                        </div>
+                        <p class="card-description">Quotes, images, and content that moves you</p>
+                        <div class="card-content">
+                            <div class="card-items"></div>
+                            <div class="add-item-form">
+                                <input type="text" class="item-input" placeholder="Add inspiration...">
+                                <button class="add-item-btn" title="Add">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="mobile-menu.js"></script>
+    <script src="pile-of-stuff.js"></script>
+</body>
+
+</html>

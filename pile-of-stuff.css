@@ -1,0 +1,366 @@
+/* Pile of Stuff page styles */
+
+.pile-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.pile-title {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+    color: var(--rich-leather);
+    text-shadow: 0 1px 2px rgba(93, 66, 42, 0.1);
+}
+
+.pile-subtitle {
+    margin: 0;
+    font-size: 1.125rem;
+    color: var(--coffee-stain);
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* Individual Card */
+.pile-card {
+    background: var(--weathered-parchment);
+    border: 2px solid var(--sepia-shadow);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    /* CERINȚĂ: Tranziție cu mai multe proprietăți la intervale diferite */
+    transition:
+        background-color 0.2s ease,
+        border-color 0.3s ease-in-out,
+        box-shadow 0.4s ease-out,
+        transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    min-height: 200px;
+}
+
+/* CERINȚĂ: Selector :nth-of-type - stiluri diferite pentru fiecare card */
+.cards-grid>.pile-card:nth-of-type(1) {
+    animation-delay: 0s;
+}
+
+.cards-grid>.pile-card:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.cards-grid>.pile-card:nth-of-type(3) {
+    animation-delay: 0.2s;
+}
+
+.cards-grid>.pile-card:nth-of-type(4) {
+    animation-delay: 0.3s;
+}
+
+.pile-card:hover {
+    border-color: var(--antique-gold);
+    box-shadow: 0 8px 24px rgba(201, 169, 97, 0.2);
+    transform: translateY(-2px);
+}
+
+.pile-card.expanded {
+    cursor: default;
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Category-specific colors */
+.pile-card[data-category="ideation"] .card-icon {
+    background: linear-gradient(135deg, #fef3c7, #fcd34d);
+    color: #92400e;
+}
+
+.pile-card[data-category="learning"] .card-icon {
+    background: linear-gradient(135deg, #dbeafe, #60a5fa);
+    color: #1e40af;
+}
+
+.pile-card[data-category="life-lesson"] .card-icon {
+    background: linear-gradient(135deg, #fce7f3, #f472b6);
+    color: #9d174d;
+}
+
+.pile-card[data-category="inspiration"] .card-icon {
+    background: linear-gradient(135deg, #d1fae5, #34d399);
+    color: #065f46;
+}
+
+.card-title {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    color: var(--rich-leather);
+    flex: 1;
+}
+
+.card-count {
+    font-size: 0.875rem;
+    color: var(--coffee-stain);
+    background: rgba(201, 169, 97, 0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.card-description {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--coffee-stain);
+    line-height: 1.5;
+}
+
+/* Card Content (Items + Form) */
+.card-content {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+    border-top: 1px solid var(--sepia-shadow);
+    padding-top: 16px;
+}
+
+.pile-card.expanded .card-content {
+    display: flex;
+}
+
+/* Card Items List */
+.card-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.card-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--aged-paper);
+    border: 1px solid var(--sepia-shadow);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.card-item:hover {
+    border-color: var(--antique-gold);
+}
+
+.card-item .item-text {
+    flex: 1;
+    font-size: 0.95rem;
+    color: var(--dark-leather);
+    word-break: break-word;
+}
+
+.card-item .delete-item-btn {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: var(--coffee-stain);
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.card-item:hover .delete-item-btn {
+    opacity: 1;
+}
+
+.card-item .delete-item-btn:hover {
+    color: #8b4513;
+    background: rgba(139, 69, 19, 0.1);
+}
+
+.card-item .delete-item-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Empty state for card items */
+.card-items:empty::after {
+    content: "No items yet. Add one below!";
+    text-align: center;
+    color: var(--coffee-stain);
+    font-style: italic;
+    padding: 16px;
+}
+
+/* Add Item Form */
+.add-item-form {
+    display: flex;
+    gap: 8px;
+}
+
+.item-input {
+    flex: 1;
+    padding: 12px 16px;
+    background: var(--aged-paper);
+    border: 1px solid var(--sepia-shadow);
+    border-radius: 6px;
+    font-family: "Lora", serif;
+    font-size: 0.95rem;
+    color: var(--dark-leather);
+    transition: border-color 0.2s ease;
+}
+
+.item-input:focus {
+    outline: none;
+    border-color: var(--antique-gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+}
+
+.item-input::placeholder {
+    color: var(--coffee-stain);
+}
+
+.add-item-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: var(--rich-leather);
+    color: var(--aged-paper);
+    border: none;
+    border-radius: 6px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-item-btn:hover {
+    background: var(--dark-leather);
+    box-shadow: 0 4px 6px rgba(125, 90, 59, 0.15);
+}
+
+.add-item-btn:active {
+    transform: scale(0.95);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .pile-title {
+        font-size: 1.5rem;
+    }
+
+    .pile-subtitle {
+        font-size: 1rem;
+    }
+
+    .pile-card {
+        padding: 16px;
+        min-height: 160px;
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .card-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+    }
+
+    .card-description {
+        font-size: 0.9rem;
+    }
+
+    .card-items {
+        max-height: 200px;
+    }
+
+    .card-item {
+        padding: 10px 12px;
+    }
+
+    .item-input {
+        padding: 10px 12px;
+        font-size: 0.9rem;
+    }
+
+    .add-item-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .pile-title {
+        font-size: 1.35rem;
+    }
+
+    .pile-card {
+        padding: 14px;
+        min-height: 140px;
+    }
+
+    .card-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .card-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+    }
+}
