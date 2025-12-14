@@ -1,0 +1,367 @@
+/* Bingo Year page styles */
+
+/* Override main.css padding for this page */
+.journal-content {
+    padding-top: 16px;
+    padding-bottom: 24px;
+}
+
+.bingo-container {
+    width: 100%;
+    max-width: 1400px;
+    height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.bingo-header {
+    text-align: center;
+}
+
+.bingo-title {
+    margin: 0;
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--rich-leather);
+    text-shadow: 0 1px 2px rgba(93, 66, 42, 0.1);
+}
+
+.bingo-subtitle {
+    margin: 2px 0 0 0;
+    font-size: 0.85rem;
+    color: var(--coffee-stain);
+}
+
+.bingo-progress {
+    margin-top: 4px;
+}
+
+.progress-text {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--weathered-parchment);
+    border: 2px solid var(--antique-gold);
+    border-radius: 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--rich-leather);
+}
+
+/* Main Layout - Grid and List side by side */
+.bingo-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 16px;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Bingo Grid Wrapper */
+.bingo-grid-wrapper {
+    background: var(--weathered-parchment);
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--sepia-shadow);
+    box-shadow: 0 4px 12px rgba(125, 90, 59, 0.12);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* 5x5 Bingo Table */
+.bingo-grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.bingo-grid td {
+    padding: 3px;
+}
+
+/* Individual Bingo Cell Button */
+.bingo-cell {
+    width: 100%;
+    aspect-ratio: 1.1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 6px;
+    background: var(--aged-paper);
+    border: 2px solid var(--sepia-shadow);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: "Lora", serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.bingo-cell:hover {
+    border-color: var(--antique-gold);
+    box-shadow: 0 4px 8px rgba(201, 169, 97, 0.2);
+    transform: scale(1.02);
+}
+
+.bingo-cell.marked {
+    background: linear-gradient(135deg, var(--antique-gold), var(--coffee-stain));
+    border-color: var(--dark-leather);
+    color: var(--aged-paper);
+}
+
+.bingo-cell.marked::after {
+    content: "✓";
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--aged-paper);
+}
+
+.cell-number {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--coffee-stain);
+    opacity: 0.7;
+}
+
+.bingo-cell.marked .cell-number {
+    color: rgba(253, 240, 213, 0.8);
+}
+
+.cell-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--dark-leather);
+    text-align: center;
+    line-height: 1.3;
+    max-height: 3.9em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    padding: 0 2px;
+}
+
+.bingo-cell.marked .cell-text {
+    color: rgba(253, 240, 213, 0.9);
+}
+
+/* Goals List Wrapper */
+.goals-list-wrapper {
+    background: var(--weathered-parchment);
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--sepia-shadow);
+    box-shadow: 0 4px 12px rgba(125, 90, 59, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.goals-list-title {
+    margin: 0 0 2px 0;
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    color: var(--rich-leather);
+}
+
+.goals-list-subtitle {
+    margin: 0 0 8px 0;
+    font-size: 0.8rem;
+    color: var(--coffee-stain);
+}
+
+/* Goals List Items */
+.goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--aged-paper);
+    border: 1px solid var(--sepia-shadow);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.goal-item:hover {
+    border-color: var(--antique-gold);
+}
+
+.goal-item.marked {
+    background: rgba(201, 169, 97, 0.15);
+    border-color: var(--antique-gold);
+}
+
+.goal-number {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--rich-leather);
+    color: var(--aged-paper);
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.goal-item.marked .goal-number {
+    background: var(--antique-gold);
+}
+
+.goal-input {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: "Lora", serif;
+    font-size: 0.95rem;
+    color: var(--dark-leather);
+    transition: all 0.2s ease;
+}
+
+.goal-input:hover {
+    background: rgba(253, 240, 213, 0.5);
+}
+
+.goal-input:focus {
+    outline: none;
+    background: var(--aged-paper);
+    border-color: var(--antique-gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+}
+
+.goal-input::placeholder {
+    color: var(--coffee-stain);
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .bingo-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .goals-list-wrapper {
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .bingo-container {
+        height: auto;
+        min-height: auto;
+        gap: 12px;
+    }
+
+    .bingo-title {
+        font-size: 1.5rem;
+    }
+
+    .bingo-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .progress-text {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+    }
+
+    .bingo-grid-wrapper {
+        padding: 12px;
+    }
+
+    .bingo-cell {
+        padding: 6px;
+    }
+
+    .cell-number {
+        font-size: 0.8rem;
+    }
+
+    .cell-text {
+        font-size: 0.75rem;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .goals-list-wrapper {
+        padding: 12px;
+    }
+
+    .goals-list-title {
+        font-size: 1.25rem;
+    }
+
+    .goal-item {
+        padding: 6px 10px;
+    }
+
+    .goal-number {
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
+    }
+
+    .goal-input {
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .bingo-title {
+        font-size: 1.35rem;
+    }
+
+    .bingo-grid-wrapper,
+    .goals-list-wrapper {
+        padding: 10px;
+    }
+
+    .bingo-grid td {
+        padding: 2px;
+    }
+
+    .bingo-cell {
+        padding: 4px;
+    }
+
+    .cell-number {
+        font-size: 0.7rem;
+    }
+
+    .cell-text {
+        display: none;
+    }
+
+    .bingo-cell.marked::after {
+        font-size: 0.8rem;
+    }
+}

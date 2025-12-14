@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Bingo Year - Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="bingo-year.css">
+    <script src="index.js"></script>
+</head>
+
+<body>
+    <div class="journal-layout">
+        <button class="mobile-menu-btn" aria-label="Open navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="sidebar-backdrop"></div>
+        <aside class="journal-sidebar">
+            <h1 class="sidebar-heading">Journal</h1>
+            <nav aria-label="Journal navigation">
+                <ul class="sidebar-list">
+                    <li class="sidebar-item"><a href="index.html">Daily Journal</a></li>
+                    <li class="sidebar-item"><a href="weekly-tasks.html">Weekly Tasks</a></li>
+                    <li class="sidebar-item"><a href="pile-of-stuff.html">Pile of Stuff</a></li>
+                    <li class="sidebar-item active"><a href="bingo-year.html">Bingo Year</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="journal-content">
+            <div class="bingo-container">
+                <div class="bingo-header">
+                    <h2 class="bingo-title">Bingo Year</h2>
+                    <p class="bingo-subtitle">Set 25 goals for the year and mark them as you achieve them</p>
+                    <div class="bingo-progress">
+                        <span class="progress-text"><span id="marked-count">0</span> / 25 completed</span>
+                    </div>
+                </div>
+
+                <div class="bingo-layout">
+                    <!-- 5x5 Bingo Grid -->
+                    <div class="bingo-grid-wrapper">
+                        <table class="bingo-grid" id="bingo-grid">
+                            <tbody>
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td><button class="bingo-cell" data-cell="1"><span class="cell-number">1</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="2"><span class="cell-number">2</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="3"><span class="cell-number">3</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="4"><span class="cell-number">4</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="5"><span class="cell-number">5</span><span
+                                                class="cell-text"></span></button></td>
+                                </tr>
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td><button class="bingo-cell" data-cell="6"><span class="cell-number">6</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="7"><span class="cell-number">7</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="8"><span class="cell-number">8</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="9"><span class="cell-number">9</span><span
+                                                class="cell-text"></span></button></td>
+                                    <td><button class="bingo-cell" data-cell="10"><span
+                                                class="cell-number">10</span><span class="cell-text"></span></button>
+                                    </td>
+                                </tr>
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td><button class="bingo-cell" data-cell="11"><span
+                                                class="cell-number">11</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="12"><span
+                                                class="cell-number">12</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="13"><span
+                                                class="cell-number">13</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="14"><span
+                                                class="cell-number">14</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="15"><span
+                                                class="cell-number">15</span><span class="cell-text"></span></button>
+                                    </td>
+                                </tr>
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td><button class="bingo-cell" data-cell="16"><span
+                                                class="cell-number">16</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="17"><span
+                                                class="cell-number">17</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="18"><span
+                                                class="cell-number">18</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="19"><span
+                                                class="cell-number">19</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="20"><span
+                                                class="cell-number">20</span><span class="cell-text"></span></button>
+                                    </td>
+                                </tr>
+                                <!-- Row 5 -->
+                                <tr>
+                                    <td><button class="bingo-cell" data-cell="21"><span
+                                                class="cell-number">21</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="22"><span
+                                                class="cell-number">22</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="23"><span
+                                                class="cell-number">23</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="24"><span
+                                                class="cell-number">24</span><span class="cell-text"></span></button>
+                                    </td>
+                                    <td><button class="bingo-cell" data-cell="25"><span
+                                                class="cell-number">25</span><span class="cell-text"></span></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Goals List -->
+                    <div class="goals-list-wrapper">
+                        <h3 class="goals-list-title">Your 25 Goals</h3>
+                        <p class="goals-list-subtitle">Click on a goal to edit it</p>
+                        <div class="goals-list" id="goals-list">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="mobile-menu.js"></script>
+    <script src="bingo-year.js"></script>
+</body>
+
+</html>
