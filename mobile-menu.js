@@ -6,46 +6,39 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (!menuBtn || !sidebar) return;
 
-    // Toggle sidebar on hamburger click
-    menuBtn.addEventListener('click', function () {
+    function closeSidebar() {
+        menuBtn.classList.remove('active');
+        sidebar.classList.remove('open');
+        if (backdrop) {
+            backdrop.classList.remove('visible');
+        }
+    }
+
+    function toggleSidebar() {
         menuBtn.classList.toggle('active');
         sidebar.classList.toggle('open');
         if (backdrop) {
             backdrop.classList.toggle('visible');
         }
-    });
-
-    // Close sidebar when clicking backdrop
-    if (backdrop) {
-        backdrop.addEventListener('click', function () {
-            menuBtn.classList.remove('active');
-            sidebar.classList.remove('open');
-            backdrop.classList.remove('visible');
-        });
     }
 
-    // Close sidebar when clicking a navigation link
-    const navLinks = sidebar.querySelectorAll('a');
-    navLinks.forEach(link => {
+    menuBtn.addEventListener('click', toggleSidebar);
+
+    if (backdrop) {
+        backdrop.addEventListener('click', closeSidebar);
+    }
+
+    sidebar.querySelectorAll('a').forEach(function (link) {
         link.addEventListener('click', function () {
             if (window.innerWidth <= 768) {
-                menuBtn.classList.remove('active');
-                sidebar.classList.remove('open');
-                if (backdrop) {
-                    backdrop.classList.remove('visible');
-                }
+                closeSidebar();
             }
         });
     });
 
-    // Close sidebar on window resize if going to desktop
     window.addEventListener('resize', function () {
         if (window.innerWidth > 768) {
-            menuBtn.classList.remove('active');
-            sidebar.classList.remove('open');
-            if (backdrop) {
-                backdrop.classList.remove('visible');
-            }
+            closeSidebar();
         }
     });
 });

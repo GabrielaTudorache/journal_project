@@ -1,7 +1,7 @@
 // Daily Journal Page Functionality
 // Manages journal entries with localStorage persistence
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
     const STORAGE_KEY = 'journal_daily_entries';
 
     // DOM Elements
@@ -49,17 +49,21 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        entriesList.innerHTML = entries.map(entry => `
+        entriesList.innerHTML = entries.map(function(entry) {
+            return `
             <div class="entry-card" data-id="${entry.id}">
                 <span class="entry-date">${formatDate(entry.createdAt)}</span>
                 <p class="entry-text">${escapeHtml(entry.text)}</p>
                 <button class="delete-entry-btn" data-id="${entry.id}">Delete</button>
             </div>
-        `).join('');
+        `;
+        }).join('');
 
         // Add delete handlers
-        entriesList.querySelectorAll('.delete-entry-btn').forEach(btn => {
-            btn.addEventListener('click', () => deleteEntry(btn.dataset.id));
+        entriesList.querySelectorAll('.delete-entry-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                deleteEntry(btn.dataset.id);
+            });
         });
     }
 
@@ -80,9 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
         renderEntries();
     }
 
-    // Delete entry
     function deleteEntry(id) {
-        const entries = loadEntries().filter(entry => entry.id !== id);
+        const entries = loadEntries().filter(function(entry) {
+            return entry.id !== id;
+        });
         saveEntries(entries);
         renderEntries();
     }
@@ -90,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Event listeners
     saveBtn.addEventListener('click', saveEntry);
 
-    textarea.addEventListener('keydown', (e) => {
+    textarea.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
             saveEntry();
         }

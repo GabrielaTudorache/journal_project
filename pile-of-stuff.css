@@ -39,7 +39,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    /* CERINȚĂ: Tranziție cu mai multe proprietăți la intervale diferite */
+    /* Multi-property transition with staggered timing */
     transition:
         background-color 0.2s ease,
         border-color 0.3s ease-in-out,
@@ -49,7 +49,7 @@
     min-height: 200px;
 }
 
-/* CERINȚĂ: Selector :nth-of-type - stiluri diferite pentru fiecare card */
+/* Staggered animation delays for cards */
 .cards-grid>.pile-card:nth-of-type(1) {
     animation-delay: 0s;
 }

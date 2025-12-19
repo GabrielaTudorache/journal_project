@@ -34,18 +34,18 @@
     "tips": [
         {
             "id": 1,
-            "title": "Planifică dimineața",
-            "description": "Începe ziua cu o listă de sarcini pentru a fi mai productiv."
+            "title": "Plan in the morning",
+            "description": "Start your day with a task list to be more productive."
         },
         {
             "id": 2,
-            "title": "Pauze regulate",
-            "description": "Fă pauze scurte la fiecare 45 de minute pentru a menține concentrarea."
+            "title": "Take regular breaks",
+            "description": "Take short breaks every 45 minutes to maintain focus."
         },
         {
             "id": 3,
-            "title": "Prioritizează sarcinile",
-            "description": "Completează sarcinile importante dimineața când ai mai multă energie."
+            "title": "Prioritize your tasks",
+            "description": "Complete important tasks in the morning when you have more energy."
         }
     ]
 }

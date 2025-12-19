@@ -1,88 +1,74 @@
 // Weekly Tasks Page Functionality
-// Manages task creation, storage, display, and interactions
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Storage key for localStorage
-    const STORAGE_KEY = 'journal_weekly_tasks';
+document.addEventListener('DOMContentLoaded', function() {
+    var STORAGE_KEY = 'journal_weekly_tasks';
+    var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-    // Days of the week
-    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var taskInput = document.getElementById('task-input');
+    var daySelect = document.getElementById('day-select');
+    var addTaskBtn = document.getElementById('add-task-btn');
+    var completedCount = document.getElementById('completed-count');
+    var totalCount = document.getElementById('total-count');
+    var progressFill = document.getElementById('progress-fill');
+    var viewToggles = document.querySelectorAll('.view-toggle');
+    var viewContainers = document.querySelectorAll('.view-container');
 
-    // DOM Elements
-    const taskInput = document.getElementById('task-input');
-    const daySelect = document.getElementById('day-select');
-    const addTaskBtn = document.getElementById('add-task-btn');
-    const completedCount = document.getElementById('completed-count');
-    const totalCount = document.getElementById('total-count');
-    const progressFill = document.getElementById('progress-fill');
-    const viewToggles = document.querySelectorAll('.view-toggle');
-    const viewContainers = document.querySelectorAll('.view-container');
-
-    // Load tasks from localStorage
     function loadTasks() {
-        const stored = localStorage.getItem(STORAGE_KEY);
+        var stored = localStorage.getItem(STORAGE_KEY);
         return stored ? JSON.parse(stored) : [];
     }
 
-    // Save tasks to localStorage
     function saveTasks(tasks) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     }
 
-    // Generate unique ID
     function generateId() {
-        return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        return Date.now().toString(36) + Math.random().toString(36).substring(2);
     }
 
-    // CERINȚĂ: Validare cu expresii regulate
-    // Validează textul sarcinii (minim 3 caractere, poate conține litere, cifre, spații și punctuație de bază)
+    // Validates task text (min 3 chars, allows letters, numbers, spaces, basic punctuation)
     function validateTaskText(text) {
-        // Regex: trebuie să aibă minim 3 caractere alfanumerice
-        const taskPattern = /^[a-zA-Z0-9ăâîșțĂÂÎȘȚ\s.,!?\-()]+$/;
-        const minLengthPattern = /^.{3,}$/;
+        var taskPattern = /^[a-zA-Z0-9ăâîșțĂÂÎȘȚ\s.,!?\-()]+$/;
+        var minLengthPattern = /^.{3,}$/;
 
         if (!minLengthPattern.test(text)) {
-            return { valid: false, message: 'Sarcina trebuie să aibă minim 3 caractere.' };
+            return { valid: false, message: 'Task must be at least 3 characters.' };
         }
 
         if (!taskPattern.test(text)) {
-            return { valid: false, message: 'Sarcina conține caractere invalide.' };
+            return { valid: false, message: 'Task contains invalid characters.' };
         }
 
         return { valid: true, message: '' };
     }
 
-    // CERINȚĂ: Cereri AJAX cu fetch() pentru date JSON
-    // Încarcă citate motivaționale din fișier JSON
+    // Loads motivational quotes from JSON file via AJAX
     async function loadMotivationalQuote() {
         try {
-            const response = await fetch('./data/quotes.json');
+            var response = await fetch('./data/quotes.json');
             if (!response.ok) {
-                throw new Error('Nu s-a putut încărca fișierul JSON');
+                throw new Error('Failed to load JSON file');
             }
-            const data = await response.json();
+            var data = await response.json();
             displayRandomQuote(data.quotes);
         } catch (error) {
-            console.log('Eroare la încărcarea datelor JSON:', error.message);
+            console.log('Error loading JSON data:', error.message);
         }
     }
 
-    // Afișează un citat aleatoriu
     function displayRandomQuote(quotes) {
         if (!quotes || quotes.length === 0) return;
 
-        const randomIndex = Math.floor(Math.random() * quotes.length);
-        const quote = quotes[randomIndex];
+        var randomIndex = Math.floor(Math.random() * quotes.length);
+        var quote = quotes[randomIndex];
 
-        // Creează elementul pentru citat dacă nu există
-        let quoteContainer = document.getElementById('motivational-quote');
+        var quoteContainer = document.getElementById('motivational-quote');
         if (!quoteContainer) {
             quoteContainer = document.createElement('div');
             quoteContainer.id = 'motivational-quote';
             quoteContainer.className = 'quote-container';
 
-            // Inserează după secțiunea de progres
-            const progressSection = document.querySelector('.progress-section');
+            var progressSection = document.querySelector('.progress-section');
             if (progressSection) {
                 progressSection.parentNode.insertBefore(quoteContainer, progressSection.nextSibling);
             }
@@ -94,13 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
     }
 
-    // CERINȚĂ: Utilizare getComputedStyle
-    // Obține stilurile calculate pentru bara de progres
+    // Logs computed styles for the progress bar
     function logProgressBarStyles() {
-        const progressBar = document.getElementById('progress-fill');
+        var progressBar = document.getElementById('progress-fill');
         if (progressBar) {
-            const computedStyles = window.getComputedStyle(progressBar);
-            console.log('Stiluri calculate pentru bara de progres:');
+            var computedStyles = window.getComputedStyle(progressBar);
+            console.log('Computed styles for progress bar:');
             console.log('  - Width:', computedStyles.width);
             console.log('  - Background:', computedStyles.background);
             console.log('  - Border-radius:', computedStyles.borderRadius);
@@ -110,10 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return null;
     }
 
-    // Create task item HTML
     function createTaskElement(task) {
-        const div = document.createElement('div');
-        div.className = `task-item${task.completed ? ' completed' : ''}${task.priority ? ' priority' : ''}`;
+        var div = document.createElement('div');
+        div.className = 'task-item' + (task.completed ? ' completed' : '') + (task.priority ? ' priority' : '');
         div.dataset.id = task.id;
 
         div.innerHTML = `
@@ -139,54 +123,56 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
         `;
 
-        // Event listeners
-        const checkbox = div.querySelector('.task-checkbox');
-        checkbox.addEventListener('change', () => toggleComplete(task.id));
+        var checkbox = div.querySelector('.task-checkbox');
+        checkbox.addEventListener('change', function() {
+            toggleComplete(task.id);
+        });
 
-        const priorityBtn = div.querySelector('.priority-btn');
-        priorityBtn.addEventListener('click', () => togglePriority(task.id));
+        var priorityBtn = div.querySelector('.priority-btn');
+        priorityBtn.addEventListener('click', function() {
+            togglePriority(task.id);
+        });
 
-        const deleteBtn = div.querySelector('.task-btn.delete');
-        deleteBtn.addEventListener('click', () => deleteTask(task.id));
+        var deleteBtn = div.querySelector('.task-btn.delete');
+        deleteBtn.addEventListener('click', function() {
+            deleteTask(task.id);
+        });
 
         return div;
     }
 
-    // Escape HTML to prevent XSS
     function escapeHtml(text) {
-        const div = document.createElement('div');
+        var div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
     }
 
-    // Render tasks in Column View
     function renderColumnView(tasks) {
-        // Clear all day columns
-        DAYS.forEach(day => {
-            const container = document.querySelector(`.column-tasks[data-day="${day}"]`);
+        DAYS.forEach(function(day) {
+            var container = document.querySelector('.column-tasks[data-day="' + day + '"]');
             if (container) {
                 container.innerHTML = '';
             }
         });
 
-        // Add tasks to their respective day columns
-        tasks.forEach(task => {
-            const container = document.querySelector(`.column-tasks[data-day="${task.day}"]`);
+        tasks.forEach(function(task) {
+            var container = document.querySelector('.column-tasks[data-day="' + task.day + '"]');
             if (container) {
                 container.appendChild(createTaskElement(task));
             }
         });
     }
 
-    // Render tasks in List View
     function renderListView(tasks) {
-        const listView = document.getElementById('list-view');
+        var listView = document.getElementById('list-view');
         listView.innerHTML = '';
 
-        DAYS.forEach(day => {
-            const dayTasks = tasks.filter(t => t.day === day);
+        DAYS.forEach(function(day) {
+            var dayTasks = tasks.filter(function(t) {
+                return t.day === day;
+            });
 
-            const section = document.createElement('div');
+            var section = document.createElement('div');
             section.className = 'day-section';
 
             section.innerHTML = `
@@ -194,8 +180,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="day-section-content" data-day="${day}"></div>
             `;
 
-            const content = section.querySelector('.day-section-content');
-            dayTasks.forEach(task => {
+            var content = section.querySelector('.day-section-content');
+            dayTasks.forEach(function(task) {
                 content.appendChild(createTaskElement(task));
             });
 
@@ -203,40 +189,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Render all views
     function renderTasks() {
-        const tasks = loadTasks();
+        var tasks = loadTasks();
         renderColumnView(tasks);
         renderListView(tasks);
         updateProgress(tasks);
     }
 
-    // Update progress bar and counts
     function updateProgress(tasks) {
-        const total = tasks.length;
-        const completed = tasks.filter(t => t.completed).length;
+        var total = tasks.length;
+        var completed = tasks.filter(function(t) {
+            return t.completed;
+        }).length;
 
         completedCount.textContent = completed;
         totalCount.textContent = total;
 
-        const percentage = total > 0 ? (completed / total) * 100 : 0;
-        progressFill.style.width = `${percentage}%`;
+        var percentage = total > 0 ? (completed / total) * 100 : 0;
+        progressFill.style.width = percentage + '%';
     }
 
-    // Add new task
     function addTask() {
-        const text = taskInput.value.trim();
-        const day = daySelect.value;
+        var text = taskInput.value.trim();
+        var day = daySelect.value;
 
         if (!text) {
             taskInput.focus();
             return;
         }
 
-        // CERINȚĂ: Validare cu expresii regulate
-        const validation = validateTaskText(text);
+        var validation = validateTaskText(text);
         if (!validation.valid) {
-            // Afișează mesaj de eroare
             showValidationError(validation.message);
             taskInput.focus();
             return;
@@ -247,8 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const tasks = loadTasks();
-        const newTask = {
+        var tasks = loadTasks();
+        var newTask = {
             id: generateId(),
             text: text,
             day: day,
@@ -261,23 +244,20 @@ document.addEventListener('DOMContentLoaded', () => {
         saveTasks(tasks);
         renderTasks();
 
-        // Clear form
         taskInput.value = '';
         daySelect.value = '';
         taskInput.focus();
 
-        // Curăță mesajul de eroare dacă există
         clearValidationError();
     }
 
-    // Afișează eroare de validare
     function showValidationError(message) {
-        let errorEl = document.getElementById('validation-error');
+        var errorEl = document.getElementById('validation-error');
         if (!errorEl) {
             errorEl = document.createElement('div');
             errorEl.id = 'validation-error';
             errorEl.style.cssText = 'color: #8b4513; background: rgba(139, 69, 19, 0.1); padding: 8px 12px; border-radius: 4px; margin-top: 8px; font-size: 0.9rem;';
-            const form = document.querySelector('.add-task-form');
+            var form = document.querySelector('.add-task-form');
             if (form) {
                 form.parentNode.insertBefore(errorEl, form.nextSibling);
             }
@@ -285,18 +265,18 @@ document.addEventListener('DOMContentLoaded', () => {
         errorEl.textContent = message;
     }
 
-    // Curăță eroarea de validare
     function clearValidationError() {
-        const errorEl = document.getElementById('validation-error');
+        var errorEl = document.getElementById('validation-error');
         if (errorEl) {
             errorEl.remove();
         }
     }
 
-    // Toggle task completion
     function toggleComplete(id) {
-        const tasks = loadTasks();
-        const task = tasks.find(t => t.id === id);
+        var tasks = loadTasks();
+        var task = tasks.find(function(t) {
+            return t.id === id;
+        });
         if (task) {
             task.completed = !task.completed;
             saveTasks(tasks);
@@ -304,10 +284,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Toggle task priority
     function togglePriority(id) {
-        const tasks = loadTasks();
-        const task = tasks.find(t => t.id === id);
+        var tasks = loadTasks();
+        var task = tasks.find(function(t) {
+            return t.id === id;
+        });
         if (task) {
             task.priority = !task.priority;
             saveTasks(tasks);
@@ -315,48 +296,45 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Delete task
     function deleteTask(id) {
-        const tasks = loadTasks();
-        const filteredTasks = tasks.filter(t => t.id !== id);
+        var tasks = loadTasks();
+        var filteredTasks = tasks.filter(function(t) {
+            return t.id !== id;
+        });
         saveTasks(filteredTasks);
         renderTasks();
     }
 
-    // Switch between views
     function switchView(viewType) {
-        viewToggles.forEach(btn => {
+        viewToggles.forEach(function(btn) {
             btn.classList.toggle('active', btn.dataset.view === viewType);
         });
 
-        viewContainers.forEach(container => {
+        viewContainers.forEach(function(container) {
             container.classList.toggle('active', container.dataset.viewType === viewType);
         });
     }
 
-    // Event Listeners
     addTaskBtn.addEventListener('click', addTask);
 
-    taskInput.addEventListener('keypress', (e) => {
+    taskInput.addEventListener('keypress', function(e) {
         if (e.key === 'Enter') {
             addTask();
         }
     });
 
-    viewToggles.forEach(btn => {
-        btn.addEventListener('click', () => {
+    viewToggles.forEach(function(btn) {
+        btn.addEventListener('click', function() {
             switchView(btn.dataset.view);
         });
     });
 
-    // Initial render
     renderTasks();
 
-    // CERINȚĂ: Apel fetch() pentru date JSON la inițializare
     loadMotivationalQuote();
 
-    // CERINȚĂ: Demonstrație getComputedStyle la inițializare
-    setTimeout(() => {
+    // Delay to ensure DOM is fully rendered before checking computed styles
+    setTimeout(function() {
         logProgressBarStyles();
     }, 100);
 });

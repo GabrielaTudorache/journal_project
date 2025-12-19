@@ -1,7 +1,7 @@
 // Bingo Year Page Functionality
 // Manages 5x5 grid with clickable cells and editable goals list
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', function() {
     // Storage key for localStorage
     const STORAGE_KEY = 'journal_bingo_year';
 
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderGrid() {
         const data = loadData();
 
-        bingoCells.forEach(cell => {
+        bingoCells.forEach(function(cell) {
             const cellNum = cell.dataset.cell;
             const isMarked = data.marked[cellNum];
             const goalText = data.goals[cellNum] || '';
@@ -108,13 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const input = goalItem.querySelector('.goal-input');
 
-            // Save on input change
-            input.addEventListener('input', (e) => {
+            input.addEventListener('input', function (e) {
                 updateGoal(i, e.target.value);
             });
 
-            // Save on blur as well
-            input.addEventListener('blur', (e) => {
+            input.addEventListener('blur', function (e) {
                 updateGoal(i, e.target.value);
             });
 
@@ -137,10 +135,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Set up cell click listeners
-    bingoCells.forEach(cell => {
-        cell.addEventListener('click', () => {
-            const cellNum = cell.dataset.cell;
-            toggleCell(cellNum);
+    bingoCells.forEach(function (cell) {
+        cell.addEventListener('click', function () {
+            toggleCell(cell.dataset.cell);
         });
     });
 

@@ -80,7 +80,6 @@ body {
     padding: 0;
 }
 
-/* CERINȚĂ: Selector direct copil (>) - stilizare doar pentru elementele directe */
 .sidebar-list>.sidebar-item {
     padding: 0;
     border: 1px solid transparent;
@@ -88,7 +87,6 @@ body {
     font-size: 1.125rem;
     cursor: pointer;
     list-style: none;
-    /* CERINȚĂ: Tranziție cu mai multe proprietăți la intervale diferite */
     transition:
         background-color 0.2s ease,
         border-color 0.4s ease-in-out,
@@ -96,7 +94,6 @@ body {
         box-shadow 0.5s ease-out;
 }
 
-/* CERINȚĂ: Selector :nth-child - stiluri diferite pentru fiecare item */
 .sidebar-list>.sidebar-item:nth-child(1) {
     animation-delay: 0.1s;
 }
@@ -157,11 +154,9 @@ body {
     border: 1px solid var(--sepia-shadow);
     box-shadow: 0 2px 8px rgba(125, 90, 59, 0.12);
     border-radius: 6px;
-    /* CERINȚĂ: Animație cu @keyframes */
     animation: fadeSlideIn 0.6s ease-out;
 }
 
-/* CERINȚĂ: @keyframes animație cu mai multe proprietăți */
 @keyframes fadeSlideIn {
     0% {
         opacity: 0;
