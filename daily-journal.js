@@ -1,23 +1,31 @@
 // Daily Journal Page Functionality
-// Manages journal entries with localStorage persistence
+// Manages journal entries with encrypted localStorage persistence
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
     const STORAGE_KEY = 'journal_daily_entries';
 
     // DOM Elements
     const textarea = document.getElementById('journal-textarea');
     const saveBtn = document.getElementById('save-entry-btn');
     const entriesList = document.getElementById('entries-list');
+    const logoutBtn = document.getElementById('logout-btn');
 
-    // Load entries from localStorage
-    function loadEntries() {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        return stored ? JSON.parse(stored) : [];
+    // Setup logout button
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+            JournalAuth.logout();
+        });
     }
 
-    // Save entries to localStorage
-    function saveEntries(entries) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    // Load entries from encrypted storage
+    async function loadEntries() {
+        const entries = await JournalAuth.getData(STORAGE_KEY);
+        return entries || [];
+    }
+
+    // Save entries to encrypted storage
+    async function saveEntries(entries) {
+        await JournalAuth.saveData(STORAGE_KEY, entries);
     }
 
     // Format date for display
@@ -41,8 +49,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Render entries list
-    function renderEntries() {
-        const entries = loadEntries();
+    async function renderEntries() {
+        const entries = await loadEntries();
 
         if (entries.length === 0) {
             entriesList.innerHTML = '<p class="no-entries">No entries yet. Start writing!</p>';
@@ -60,47 +68,49 @@ document.addEventListener('DOMContentLoaded', function() {
         }).join('');
 
         // Add delete handlers
-        entriesList.querySelectorAll('.delete-entry-btn').forEach(function (btn) {
-            btn.addEventListener('click', function () {
+        entriesList.querySelectorAll('.delete-entry-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
                 deleteEntry(btn.dataset.id);
             });
         });
     }
 
     // Save new entry
-    function saveEntry() {
+    async function saveEntry() {
         const text = textarea.value.trim();
         if (!text) return;
 
-        const entries = loadEntries();
+        const entries = await loadEntries();
         entries.unshift({
             id: Date.now().toString(),
             text: text,
             createdAt: new Date().toISOString()
         });
 
-        saveEntries(entries);
+        await saveEntries(entries);
         textarea.value = '';
-        renderEntries();
+        await renderEntries();
     }
 
-    function deleteEntry(id) {
-        const entries = loadEntries().filter(function(entry) {
+    // Delete entry
+    async function deleteEntry(id) {
+        const entries = await loadEntries();
+        const filteredEntries = entries.filter(function(entry) {
             return entry.id !== id;
         });
-        saveEntries(entries);
-        renderEntries();
+        await saveEntries(filteredEntries);
+        await renderEntries();
     }
 
     // Event listeners
     saveBtn.addEventListener('click', saveEntry);
 
-    textarea.addEventListener('keydown', function (e) {
+    textarea.addEventListener('keydown', function(e) {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
             saveEntry();
         }
     });
 
     // Initial render
-    renderEntries();
+    await renderEntries();
 });

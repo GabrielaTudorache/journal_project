@@ -1,14 +1,25 @@
 // Pile of Stuff Page Functionality
+// Manages expandable cards with items for each category using encrypted storage
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
+    // Storage key for encrypted storage
     const STORAGE_KEY = 'journal_pile_of_stuff';
     const CATEGORIES = ['ideation', 'learning', 'life-lesson', 'inspiration'];
     const cards = document.querySelectorAll('.pile-card');
+    const logoutBtn = document.getElementById('logout-btn');
 
-    function loadData() {
-        var stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-            return JSON.parse(stored);
+    // Setup logout button
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+            JournalAuth.logout();
+        });
+    }
+
+    // Load data from encrypted storage
+    async function loadData() {
+        const data = await JournalAuth.getData(STORAGE_KEY);
+        if (data) {
+            return data;
         }
         var initial = {};
         CATEGORIES.forEach(function(cat) {
@@ -17,8 +28,9 @@ document.addEventListener('DOMContentLoaded', function() {
         return initial;
     }
 
-    function saveData(data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    // Save data to encrypted storage
+    async function saveData(data) {
+        await JournalAuth.saveData(STORAGE_KEY, data);
     }
 
     function generateId() {
@@ -55,9 +67,10 @@ document.addEventListener('DOMContentLoaded', function() {
         return div;
     }
 
-    function renderCategoryItems(category) {
-        var data = loadData();
-        var items = data[category] || [];
+    // Render items for a category
+    async function renderCategoryItems(category) {
+        const data = await loadData();
+        const items = data[category] || [];
 
         var card = document.querySelector('.pile-card[data-category="' + category + '"]');
         var itemsContainer = card.querySelector('.card-items');
@@ -72,16 +85,18 @@ document.addEventListener('DOMContentLoaded', function() {
         countBadge.textContent = items.length + ' item' + (items.length !== 1 ? 's' : '');
     }
 
-    function renderAll() {
-        CATEGORIES.forEach(function(cat) {
-            renderCategoryItems(cat);
-        });
+    // Render all categories
+    async function renderAll() {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+            await renderCategoryItems(CATEGORIES[i]);
+        }
     }
 
-    function addItem(category, text) {
+    // Add item to category
+    async function addItem(category, text) {
         if (!text.trim()) return;
 
-        var data = loadData();
+        const data = await loadData();
         if (!data[category]) data[category] = [];
 
         data[category].push({
@@ -90,18 +105,19 @@ document.addEventListener('DOMContentLoaded', function() {
             createdAt: new Date().toISOString()
         });
 
-        saveData(data);
-        renderCategoryItems(category);
+        await saveData(data);
+        await renderCategoryItems(category);
     }
 
-    function deleteItem(category, itemId) {
-        var data = loadData();
+    // Delete item from category
+    async function deleteItem(category, itemId) {
+        const data = await loadData();
         if (data[category]) {
             data[category] = data[category].filter(function(item) {
                 return item.id !== itemId;
             });
-            saveData(data);
-            renderCategoryItems(category);
+            await saveData(data);
+            await renderCategoryItems(category);
         }
     }
 
@@ -157,5 +173,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    renderAll();
+    // Initial render
+    await renderAll();
 });

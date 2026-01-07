@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1 class="login-title">Journal</h1>
+            <p class="login-subtitle">Your private space for thoughts</p>
+
+            <!-- This shows when user needs to set up their password for the first time -->
+            <div id="setup-section" class="auth-section" style="display: none;">
+                <p class="setup-info">First time here? Create a password to encrypt your journal.</p>
+                <form id="setup-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="setup-password">Create Password</label>
+                        <input type="password" id="setup-password" placeholder="Enter a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="setup-confirm">Confirm Password</label>
+                        <input type="password" id="setup-confirm" placeholder="Confirm your password" required>
+                    </div>
+                    <p id="setup-error" class="error-message"></p>
+                    <button type="submit" class="auth-btn">Create Journal</button>
+                </form>
+                <p class="warning-text">Warning: If you forget your password, your data cannot be recovered!</p>
+            </div>
+
+            <!-- This shows when user already has a password set up -->
+            <div id="login-section" class="auth-section" style="display: none;">
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+                    <p id="login-error" class="error-message"></p>
+                    <button type="submit" class="auth-btn">Unlock Journal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Login page specific logic
+        document.addEventListener('DOMContentLoaded', async () => {
+            const setupSection = document.getElementById('setup-section');
+            const loginSection = document.getElementById('login-section');
+            const setupForm = document.getElementById('setup-form');
+            const loginForm = document.getElementById('login-form');
+            const setupError = document.getElementById('setup-error');
+            const loginError = document.getElementById('login-error');
+
+            // Check if user already has a journal set up
+            const hasJournal = JournalAuth.hasExistingJournal();
+
+            if (hasJournal) {
+                loginSection.style.display = 'block';
+            } else {
+                setupSection.style.display = 'block';
+            }
+
+            // Handle first-time setup
+            setupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                setupError.textContent = '';
+
+                const password = document.getElementById('setup-password').value;
+                const confirm = document.getElementById('setup-confirm').value;
+
+                // Basic validation
+                if (password.length < 4) {
+                    setupError.textContent = 'Password must be at least 4 characters.';
+                    return;
+                }
+
+                if (password !== confirm) {
+                    setupError.textContent = 'Passwords do not match.';
+                    return;
+                }
+
+                try {
+                    // Initialize the journal with this password
+                    await JournalAuth.initializeJournal(password);
+                    // Redirect to main page
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    console.error('Setup error:', error);
+                    setupError.textContent = 'Something went wrong. Please try again.';
+                }
+            });
+
+            // Handle login
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                loginError.textContent = '';
+
+                const password = document.getElementById('login-password').value;
+
+                try {
+                    const success = await JournalAuth.login(password);
+                    if (success) {
+                        window.location.href = 'index.html';
+                    } else {
+                        loginError.textContent = 'Incorrect password.';
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    loginError.textContent = 'Something went wrong. Please try again.';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

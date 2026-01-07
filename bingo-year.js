@@ -1,8 +1,8 @@
 // Bingo Year Page Functionality
-// Manages 5x5 grid with clickable cells and editable goals list
+// Manages 5x5 grid with clickable cells and editable goals list using encrypted storage
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Storage key for localStorage
+document.addEventListener('DOMContentLoaded', async function() {
+    // Storage key for encrypted storage
     const STORAGE_KEY = 'journal_bingo_year';
 
     // Total cells
@@ -12,12 +12,20 @@ document.addEventListener('DOMContentLoaded', function() {
     const bingoCells = document.querySelectorAll('.bingo-cell');
     const goalsList = document.getElementById('goals-list');
     const markedCount = document.getElementById('marked-count');
+    const logoutBtn = document.getElementById('logout-btn');
 
-    // Load data from localStorage
-    function loadData() {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        if (stored) {
-            return JSON.parse(stored);
+    // Setup logout button
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+            JournalAuth.logout();
+        });
+    }
+
+    // Load data from encrypted storage
+    async function loadData() {
+        const data = await JournalAuth.getData(STORAGE_KEY);
+        if (data) {
+            return data;
         }
         // Initialize with empty goals and unmarked states
         const initial = {
@@ -31,38 +39,38 @@ document.addEventListener('DOMContentLoaded', function() {
         return initial;
     }
 
-    // Save data to localStorage
-    function saveData(data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    // Save data to encrypted storage
+    async function saveData(data) {
+        await JournalAuth.saveData(STORAGE_KEY, data);
     }
 
     // Update progress count
-    function updateProgress() {
-        const data = loadData();
+    async function updateProgress() {
+        const data = await loadData();
         const count = Object.values(data.marked).filter(Boolean).length;
         markedCount.textContent = count;
     }
 
     // Toggle cell marked state
-    function toggleCell(cellNum) {
-        const data = loadData();
+    async function toggleCell(cellNum) {
+        const data = await loadData();
         data.marked[cellNum] = !data.marked[cellNum];
-        saveData(data);
-        renderAll();
+        await saveData(data);
+        await renderAll();
     }
 
     // Update goal text
-    function updateGoal(cellNum, text) {
-        const data = loadData();
+    async function updateGoal(cellNum, text) {
+        const data = await loadData();
         data.goals[cellNum] = text;
-        saveData(data);
+        await saveData(data);
         // Update cell text display
         updateCellText(cellNum, text);
     }
 
     // Update cell text display in grid
     function updateCellText(cellNum, text) {
-        const cell = document.querySelector(`.bingo-cell[data-cell="${cellNum}"]`);
+        const cell = document.querySelector('.bingo-cell[data-cell="' + cellNum + '"]');
         if (cell) {
             const cellText = cell.querySelector('.cell-text');
             cellText.textContent = text;
@@ -70,8 +78,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Render grid cells
-    function renderGrid() {
-        const data = loadData();
+    async function renderGrid() {
+        const data = await loadData();
 
         bingoCells.forEach(function(cell) {
             const cellNum = cell.dataset.cell;
@@ -88,19 +96,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Render goals list
-    function renderGoalsList() {
-        const data = loadData();
+    async function renderGoalsList() {
+        const data = await loadData();
         goalsList.innerHTML = '';
 
         for (let i = 1; i <= TOTAL_CELLS; i++) {
             const goalItem = document.createElement('div');
-            goalItem.className = `goal-item${data.marked[i] ? ' marked' : ''}`;
+            goalItem.className = 'goal-item' + (data.marked[i] ? ' marked' : '');
             goalItem.dataset.cell = i;
 
             goalItem.innerHTML = `
                 <span class="goal-number">${i}</span>
-                <input type="text" 
-                       class="goal-input" 
+                <input type="text"
+                       class="goal-input"
                        placeholder="Enter goal ${i}..."
                        value="${escapeHtml(data.goals[i] || '')}"
                        data-cell="${i}">
@@ -108,11 +116,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const input = goalItem.querySelector('.goal-input');
 
-            input.addEventListener('input', function (e) {
+            input.addEventListener('input', function(e) {
                 updateGoal(i, e.target.value);
             });
 
-            input.addEventListener('blur', function (e) {
+            input.addEventListener('blur', function(e) {
                 updateGoal(i, e.target.value);
             });
 
@@ -128,19 +136,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Render all components
-    function renderAll() {
-        renderGrid();
-        renderGoalsList();
-        updateProgress();
+    async function renderAll() {
+        await renderGrid();
+        await renderGoalsList();
+        await updateProgress();
     }
 
     // Set up cell click listeners
-    bingoCells.forEach(function (cell) {
-        cell.addEventListener('click', function () {
+    bingoCells.forEach(function(cell) {
+        cell.addEventListener('click', function() {
             toggleCell(cell.dataset.cell);
         });
     });
 
     // Initial render
-    renderAll();
+    await renderAll();
 });

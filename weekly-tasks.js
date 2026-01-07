@@ -1,9 +1,12 @@
 // Weekly Tasks Page Functionality
+// Manages task creation, storage, display, and interactions with encrypted storage
 
-document.addEventListener('DOMContentLoaded', function() {
-    var STORAGE_KEY = 'journal_weekly_tasks';
-    var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+document.addEventListener('DOMContentLoaded', async function() {
+    // Storage key for encrypted storage
+    const STORAGE_KEY = 'journal_weekly_tasks';
+    const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
+    // DOM Elements
     var taskInput = document.getElementById('task-input');
     var daySelect = document.getElementById('day-select');
     var addTaskBtn = document.getElementById('add-task-btn');
@@ -12,14 +15,24 @@ document.addEventListener('DOMContentLoaded', function() {
     var progressFill = document.getElementById('progress-fill');
     var viewToggles = document.querySelectorAll('.view-toggle');
     var viewContainers = document.querySelectorAll('.view-container');
+    var logoutBtn = document.getElementById('logout-btn');
 
-    function loadTasks() {
-        var stored = localStorage.getItem(STORAGE_KEY);
-        return stored ? JSON.parse(stored) : [];
+    // Setup logout button
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function() {
+            JournalAuth.logout();
+        });
     }
 
-    function saveTasks(tasks) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    // Load tasks from encrypted storage
+    async function loadTasks() {
+        const tasks = await JournalAuth.getData(STORAGE_KEY);
+        return tasks || [];
+    }
+
+    // Save tasks to encrypted storage
+    async function saveTasks(tasks) {
+        await JournalAuth.saveData(STORAGE_KEY, tasks);
     }
 
     function generateId() {
@@ -189,8 +202,9 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    function renderTasks() {
-        var tasks = loadTasks();
+    // Render all views
+    async function renderTasks() {
+        const tasks = await loadTasks();
         renderColumnView(tasks);
         renderListView(tasks);
         updateProgress(tasks);
@@ -209,7 +223,8 @@ document.addEventListener('DOMContentLoaded', function() {
         progressFill.style.width = percentage + '%';
     }
 
-    function addTask() {
+    // Add new task
+    async function addTask() {
         var text = taskInput.value.trim();
         var day = daySelect.value;
 
@@ -230,7 +245,7 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
-        var tasks = loadTasks();
+        const tasks = await loadTasks();
         var newTask = {
             id: generateId(),
             text: text,
@@ -241,8 +256,8 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         tasks.push(newTask);
-        saveTasks(tasks);
-        renderTasks();
+        await saveTasks(tasks);
+        await renderTasks();
 
         taskInput.value = '';
         daySelect.value = '';
@@ -272,37 +287,40 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function toggleComplete(id) {
-        var tasks = loadTasks();
+    // Toggle task completion
+    async function toggleComplete(id) {
+        const tasks = await loadTasks();
         var task = tasks.find(function(t) {
             return t.id === id;
         });
         if (task) {
             task.completed = !task.completed;
-            saveTasks(tasks);
-            renderTasks();
+            await saveTasks(tasks);
+            await renderTasks();
         }
     }
 
-    function togglePriority(id) {
-        var tasks = loadTasks();
+    // Toggle task priority
+    async function togglePriority(id) {
+        const tasks = await loadTasks();
         var task = tasks.find(function(t) {
             return t.id === id;
         });
         if (task) {
             task.priority = !task.priority;
-            saveTasks(tasks);
-            renderTasks();
+            await saveTasks(tasks);
+            await renderTasks();
         }
     }
 
-    function deleteTask(id) {
-        var tasks = loadTasks();
+    // Delete task
+    async function deleteTask(id) {
+        const tasks = await loadTasks();
         var filteredTasks = tasks.filter(function(t) {
             return t.id !== id;
         });
-        saveTasks(filteredTasks);
-        renderTasks();
+        await saveTasks(filteredTasks);
+        await renderTasks();
     }
 
     function switchView(viewType) {
@@ -329,7 +347,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    renderTasks();
+    // Initial render
+    await renderTasks();
 
     loadMotivationalQuote();
 

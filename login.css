@@ -1,0 +1,136 @@
+/* Login Page Styles */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--aged-paper);
+    padding: 20px;
+}
+
+.login-box {
+    background: var(--weathered-parchment);
+    border: 1px solid var(--sepia-shadow);
+    border-radius: 8px;
+    padding: 48px 40px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(93, 66, 42, 0.15);
+    animation: fadeSlideIn 0.6s ease-out;
+}
+
+.login-title {
+    margin: 0 0 8px 0;
+    font-family: "Playfair Display", serif;
+    font-size: 2.5rem;
+    text-align: center;
+    color: var(--rich-leather);
+}
+
+.login-subtitle {
+    margin: 0 0 32px 0;
+    text-align: center;
+    color: var(--coffee-stain);
+    font-size: 1rem;
+}
+
+.auth-section {
+    margin-top: 24px;
+}
+
+.setup-info {
+    text-align: center;
+    color: var(--dark-leather);
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: var(--dark-leather);
+    font-weight: 600;
+}
+
+.form-group input {
+    padding: 12px 16px;
+    border: 1px solid var(--sepia-shadow);
+    border-radius: 4px;
+    font-family: "Lora", serif;
+    font-size: 1rem;
+    background: var(--aged-paper);
+    color: var(--dark-leather);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--antique-gold);
+    box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.2);
+}
+
+.form-group input::placeholder {
+    color: var(--coffee-stain);
+    opacity: 0.6;
+}
+
+.error-message {
+    color: #a04040;
+    font-size: 0.85rem;
+    margin: 0;
+    min-height: 20px;
+}
+
+.auth-btn {
+    padding: 14px 24px;
+    background: var(--rich-leather);
+    color: var(--aged-paper);
+    border: none;
+    border-radius: 4px;
+    font-family: "Lora", serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.auth-btn:hover {
+    background: var(--dark-leather);
+}
+
+.auth-btn:active {
+    transform: scale(0.98);
+}
+
+.warning-text {
+    margin-top: 24px;
+    padding: 12px;
+    background: rgba(160, 64, 64, 0.1);
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #804040;
+    text-align: center;
+}
+
+/* Mobile styles */
+@media (max-width: 480px) {
+    .login-box {
+        padding: 32px 24px;
+    }
+
+    .login-title {
+        font-size: 2rem;
+    }
+}
